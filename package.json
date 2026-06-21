@@ -1,0 +1,31 @@
+{
+  "name": "paddle-ocr-fhxqtech",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build && cp dist/client/_shell.html dist/client/index.html && cp node_modules/onnxruntime-web/dist/ort-wasm*.wasm dist/client/assets/ && cp node_modules/onnxruntime-web/dist/ort-wasm*.mjs dist/client/assets/",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run build && wrangler deploy",
+    "cf:whoami": "wrangler whoami"
+  },
+  "dependencies": {
+    "@paddleocr/paddleocr-js": "^0.4.2",
+    "@tanstack/react-router": "^1.170.16",
+    "@tanstack/react-start": "^1.168.26",
+    "lucide-react": "^0.468.0",
+    "onnxruntime-web": "1.22.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.3",
+    "@types/react": "^19.2.6",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.7",
+    "wrangler": "^4.54.0"
+  }
+}
